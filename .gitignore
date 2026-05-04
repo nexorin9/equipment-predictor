@@ -1,0 +1,39 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Data and output
+data/
+output/
+logs/
+*.log
+
+# Python (if any)
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.venv
+
+# Build and coverage
+*.exe
+equipment-predictor.exe
+dist/
+build/
+coverage/
+target/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Misc
+.DS_Store
+Thumbs.db
+score.json
+*.tmp
+*.temp

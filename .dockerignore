@@ -1,0 +1,40 @@
+# Build artifacts
+output/
+logs/
+*.log
+
+# Go build outputs
+**/*.exe
+equipment-predictor.exe
+api-server.exe
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local config (use config.yaml.example as template)
+config.yaml
+
+# Data (use data/sample for reference data)
+data/*.csv
+data/*.json
+data/*.xlsx
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Test coverage
+coverage/
+*.out
+
+# Documentation build
+docs/build/
+site/

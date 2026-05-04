@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  equipment-predictor-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: equipment-predictor-api
+    image: equipment-predictor:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      # Mount local data directories for live updates
+      - ./data/sample:/app/data/sample:ro
+      # Mount output directory for report generation
+      - ./output:/app/output
+      # Mount config for customization
+      - ./config.yaml.example:/app/config.yaml:ro
+    environment:
+      - TZ=Asia/Shanghai
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - equipment-network
+
+  # Optional: PostgreSQL for future persistence needs
+  # postgres:
+  #   image: postgres:15-alpine
+  #   environment:
+  #     POSTGRES_DB: equipment_predictor
+  #     POSTGRES_USER: equser
+  #     POSTGRES_PASSWORD: eqpassword
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   networks:
+  #     - equipment-network
+
+networks:
+  equipment-network:
+    driver: bridge
+
+# volumes:
+#   postgres_data:
